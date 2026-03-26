@@ -23,9 +23,9 @@ struct ContentView: View {
         .animation(.easeInOut(duration: 0.9), value: showSplash)
         .onAppear {
             // Через 2 секунды убираем приветствие
-//            DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-//                showSplash = false
-//            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                showSplash = false
+            }
         }
         
 //        .padding()
