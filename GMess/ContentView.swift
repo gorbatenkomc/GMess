@@ -8,14 +8,27 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var showSplash = true
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundColor(.accentColor)
-            Text("Hello, world!")
+        ZStack {
+            if showSplash {
+                SplashView()
+                    .transition(.opacity)
+            } else {
+                LoginView()
+                    .transition(.opacity)
+            }
         }
-        .padding()
+        .animation(.easeInOut(duration: 0.9), value: showSplash)
+        .onAppear {
+            // Через 2 секунды убираем приветствие
+//            DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+//                showSplash = false
+//            }
+        }
+        
+//        .padding()
     }
 }
 
